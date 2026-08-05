@@ -1,0 +1,5 @@
+A Respeito da atividade com imagens, essas foram as mudanças:
+
+1 - Gradiente no background como pôr do sol;
+2 - Bordas de outra coloração;
+3 - Efeito de pulo quando as imagens são clicadas.

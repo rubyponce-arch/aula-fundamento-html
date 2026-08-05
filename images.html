@@ -3,46 +3,74 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Galeria</title>
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body{
+            padding: 20px;
+            background: rgb(241, 130, 149);
+        }
+
+        img{
+            display: block;
+            width: 100%;
+            border-radius: 50px;
+            border: 5px dashed rgb(242, 64, 100);
+        }
+
+        .img-destaque{
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .div-images{
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .div-images a{
+            flex: 1;
+            display: block;
+        }
+
+        .img-pequena{
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+    </style>
 </head>
 
-<style>
-    .img-pequena {
-        width: 30%;
-        height: 250px;
-    }
+<body>
 
-    .img-destaque {
-        height: 300px;
-        width: 100%;
-        object-fit: cover;
-    }
-    img {
-        border-radius: 50px;
-        border: 5px dashed crimson;
-        
-    }
-    .div-images{
-        margin-top: 20px;
-        display: flex;
-        justify-content: space-between;
-    }
-    body{
-    background-color: rgb(240, 131, 168)   
-    }
-    
-</style>
-
-<body> 
-    <div>
+    <a href="https://youtu.be/64l33f4Wsrc?si=GjMCmQ_2kWKFPTUD" target="_blank">
         <img class="img-destaque" src="lumity.avif" alt="Minhas bebês lindinhas">
-    </div>
+    </a>
 
     <div class="div-images">
-        <img class="img-pequena" src="ABA.jpg" alt="ABA linda">
-        <img class="img-pequena" src="steven universo.jpg" alt="Steven universo">
-        <img class="img-pequena"src="bubbline.jpg" alt="Bubbline HA">
+
+        <a href="https://youtu.be/mQM6Oq5OkBk?si=rnDTyjLrtwmqKRWw" target="_blank">
+            <img class="img-pequena" src="ABA.jpg" alt="ABA linda">
+        </a>
+
+        <a href="https://youtu.be/EOXhe-TENSU?si=W9RrZAor0vIhs-6E" target="_blank">
+            <img class="img-pequena" src="steven universo.jpg" alt="Steven Universo">
+        </a>
+
+        <a href="https://youtu.be/_lbUI8lxBLM?si=t29oRYzil6D8FM17" target="_blank">
+            <img class="img-pequena" src="bubbline.jpg" alt="Bubbline">
+        </a>
+
     </div>
-    
+
 </body>
 </html>
