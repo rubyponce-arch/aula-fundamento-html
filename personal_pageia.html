@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ruby — Minha Bio</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Crete+Round:ital@0;1&family=Gloria+Hallelujah&display=swap"
+        rel="stylesheet">
+</head>
+
+<style>
+
+    /* =========================
+       RESET
+    ========================= */
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+
+    /* =========================
+       VARIÁVEIS
+    ========================= */
+
+    :root {
+        --vinho: #6e1830;
+        --vermelho: #a72d45;
+        --morango: #d94f68;
+        --rosa: #f29aaa;
+        --creme: #fff3df;
+        --creme-escuro: #f6dfc1;
+        --marrom: #542b32;
+        --branco: #fffaf5;
+    }
+
+
+    /* =========================
+       CORPO
+    ========================= */
+
+    body {
+        min-height: 100vh;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        padding: 40px 20px;
+
+        font-family: "Gloria Hallelujah", cursive;
+        color: var(--marrom);
+
+        background:
+            radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.5) 0 2px, transparent 3px),
+            radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.35) 0 2px, transparent 3px),
+            linear-gradient(
+                135deg,
+                #f7b6a2 0%,
+                #f8c9a8 35%,
+                #e99a9e 70%,
+                #b94b63 100%
+            );
+
+        background-size: 120px 120px, 160px 160px, cover;
+    }
+
+
+    /* =========================
+       CARTÃO PRINCIPAL
+    ========================= */
+
+    .bio {
+        position: relative;
+
+        width: min(650px, 100%);
+
+        padding: 45px;
+
+        background: rgba(255, 243, 223, 0.94);
+
+        border: 3px solid var(--vinho);
+        border-radius: 28px;
+
+        box-shadow:
+            10px 10px 0 var(--vinho),
+            0 20px 50px rgba(83, 31, 45, 0.25);
+
+        overflow: hidden;
+    }
+
+
+    /* =========================
+       DECORAÇÕES
+    ========================= */
+
+    .bio::before {
+        content: "🍓";
+
+        position: absolute;
+
+        top: 18px;
+        right: 25px;
+
+        font-size: 45px;
+
+        transform: rotate(12deg);
+    }
+
+    .bio::after {
+        content: "✦";
+
+        position: absolute;
+
+        bottom: 15px;
+        left: 25px;
+
+        font-size: 35px;
+        color: var(--morango);
+
+        transform: rotate(-15deg);
+    }
+
+
+    /* =========================
+       CABEÇALHO
+    ========================= */
+
+    .header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .hello {
+        display: inline-block;
+
+        margin-bottom: 10px;
+
+        padding: 6px 18px;
+
+        color: var(--branco);
+        background-color: var(--vinho);
+
+        border-radius: 30px;
+
+        font-size: 14px;
+
+        transform: rotate(-2deg);
+    }
+
+    .header h1 {
+        font-family: "Crete Round", serif;
+
+        color: var(--vinho);
+
+        font-size: clamp(32px, 6vw, 48px);
+
+        line-height: 1.1;
+
+        margin-bottom: 10px;
+    }
+
+    .header h1 span {
+        color: var(--morango);
+    }
+
+    .subtitle {
+        padding: 0;
+
+        font-size: 16px;
+
+        color: #85505a;
+    }
+
+
+    /* =========================
+       FOTO
+    ========================= */
+
+    .photo-area {
+        display: flex;
+        justify-content: center;
+
+        margin: 25px 0;
+    }
+
+    .photo-frame {
+        position: relative;
+
+        padding: 10px;
+
+        background-color: var(--branco);
+
+        border: 2px solid var(--vinho);
+
+        box-shadow: 6px 6px 0 var(--rosa);
+
+        transform: rotate(-2deg);
+
+        transition: 0.3s ease;
+    }
+
+    .photo-frame:hover {
+        transform: rotate(2deg) scale(1.04);
+    }
+
+    .photo-frame img {
+        display: block;
+
+        width: 180px;
+        height: 180px;
+
+        object-fit: cover;
+
+        border-radius: 8px;
+    }
+
+
+    /* =========================
+       TEXTO
+    ========================= */
+
+    .about {
+        margin: 25px 0;
+
+        padding: 20px;
+
+        background-color: rgba(255, 255, 255, 0.55);
+
+        border-left: 5px solid var(--morango);
+
+        border-radius: 0 15px 15px 0;
+    }
+
+    .about p {
+        padding: 0;
+
+        line-height: 1.8;
+    }
+
+
+    /* =========================
+       SEÇÕES
+    ========================= */
+
+    section {
+        margin-top: 30px;
+    }
+
+    section h2 {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        margin-bottom: 15px;
+
+        padding: 0;
+
+        font-family: "Crete Round", serif;
+
+        color: var(--vinho);
+
+        font-size: 25px;
+    }
+
+    section h2::after {
+        content: "";
+
+        flex: 1;
+
+        height: 2px;
+
+        background: linear-gradient(
+            90deg,
+            var(--rosa),
+            transparent
+        );
+    }
+
+
+    /* =========================
+       ESPECIALIDADES
+    ========================= */
+
+    .skills {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .skill {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        padding: 12px 15px;
+
+        color: var(--vinho);
+
+        background-color: var(--creme-escuro);
+
+        border: 1px solid rgba(110, 24, 48, 0.2);
+
+        border-radius: 12px;
+
+        text-decoration: none;
+
+        transition: 0.25s ease;
+    }
+
+    .skill:hover {
+        color: var(--branco);
+
+        background-color: var(--morango);
+
+        transform: translateX(8px);
+    }
+
+    .skill-icon {
+        font-size: 20px;
+    }
+
+
+    /* =========================
+       HOBBIES
+    ========================= */
+
+    .hobbies {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+
+        list-style: none;
+    }
+
+    .hobbies li {
+        padding: 8px 14px;
+
+        color: var(--vinho);
+
+        background-color: #ffd9dc;
+
+        border: 1px solid var(--rosa);
+
+        border-radius: 30px;
+
+        font-size: 14px;
+
+        transition: 0.25s ease;
+    }
+
+    .hobbies li:hover {
+        background-color: var(--vinho);
+        color: var(--branco);
+
+        transform: translateY(-3px);
+    }
+
+
+    /* =========================
+       REDES SOCIAIS
+    ========================= */
+
+    .social {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+
+        margin-top: 35px;
+        padding-top: 25px;
+
+        border-top: 2px dashed var(--rosa);
+    }
+
+    .social a {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        width: 52px;
+        height: 52px;
+
+        background-color: var(--vinho);
+
+        border: 2px solid var(--vinho);
+
+        border-radius: 50%;
+
+        transition: 0.3s ease;
+    }
+
+    .social a:hover {
+        background-color: var(--morango);
+
+        transform: translateY(-6px) rotate(5deg);
+
+        box-shadow: 4px 4px 0 var(--rosa);
+    }
+
+    .logos {
+        width: 27px;
+        height: 27px;
+
+        object-fit: contain;
+
+        border-radius: 0;
+    }
+
+
+    /* =========================
+       RODAPÉ
+    ========================= */
+
+    .footer {
+        margin-top: 25px;
+
+        text-align: center;
+
+        color: #96636c;
+
+        font-size: 13px;
+    }
+
+    .footer span {
+        color: var(--morango);
+    }
+
+
+    /* =========================
+       RESPONSIVIDADE
+    ========================= */
+
+    @media (max-width: 600px) {
+
+        body {
+            padding: 25px 15px;
+        }
+
+        .bio {
+            padding: 30px 22px;
+
+            border-radius: 20px;
+
+            box-shadow:
+                6px 6px 0 var(--vinho),
+                0 15px 35px rgba(83, 31, 45, 0.25);
+        }
+
+        .bio::before {
+            font-size: 30px;
+        }
+
+        .photo-frame img {
+            width: 145px;
+            height: 145px;
+        }
+
+        .header h1 {
+            font-size: 34px;
+        }
+
+        .hobbies {
+            justify-content: center;
+        }
+    }
+
+</style>
+
+
+<body>
+
+    <main class="bio">
+
+        <!-- CABEÇALHO -->
+
+        <header class="header">
+
+            <div class="hello">
+                🍓 bem-vindo(a) ao meu cantinho
+            </div>
+
+            <h1>
+                Olá, eu sou a <span>Ruby!</span> ♡
+            </h1>
+
+            <p class="subtitle">
+                artista • estudante • desenvolvedora
+            </p>
+
+        </header>
+
+
+        <!-- FOTO -->
+
+        <div class="photo-area">
+
+            <div class="photo-frame">
+
+                <img
+                    src="foto.jpeg"
+                    alt="Foto de Ruby"
+                >
+
+            </div>
+
+        </div>
+
+
+        <!-- SOBRE MIM -->
+
+        <div class="about">
+
+            <p>
+                Tenho 16 anos, gosto de arte e sou estudante
+                de ensino médio cursando Desenvolvimento de Sistemas.
+                Gosto de criar, desenhar, aprender coisas novas e
+                transformar ideias em projetos. ✦
+            </p>
+
+        </div>
+
+
+        <!-- ESPECIALIDADES -->
+
+        <section>
+
+            <h2>
+                🪽 Minhas especialidades
+            </h2>
+
+            <div class="skills">
+
+                <a
+                    class="skill"
+                    href="https://youtube.com/playlist?list=PLDpOB1YfKId0h2yqccyoyde6OMAqbJPgq&si=N5aao6p2fVIyzniB"
+                    target="_blank"
+                >
+                    <span class="skill-icon">🎨</span>
+                    Artes Visuais
+                </a>
+
+                <a
+                    class="skill"
+                    href="https://youtube.com/playlist?list=PLwgL9IEA0PxUl0eXSqqI_78rvlog15lHl&si=E8klCaLME4SJ_5ps"
+                    target="_blank"
+                >
+                    <span class="skill-icon">✦</span>
+                    Design Gráfico
+                </a>
+
+                <a
+                    class="skill"
+                    href="https://youtube.com/playlist?list=PLrnpsXA-PXcmtBysMePjAUfLk5jc7GuXP&si=c3QJow7Y7q7ex9WT"
+                    target="_blank"
+                >
+                    <span class="skill-icon">🧚</span>
+                    Character Design
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- HOBBIES -->
+
+        <section>
+
+            <h2>
+                🎀 Meus hobbies
+            </h2>
+
+            <ul class="hobbies">
+
+                <li>🎨 Desenhar</li>
+                <li>🍓 Dar rolê com a GDM</li>
+                <li>🎲 Jogar RPG</li>
+                <li>💬 Ficar em call</li>
+                <li>⚡ Jogar Pokémon</li>
+
+            </ul>
+
+        </section>
+
+
+        <!-- REDES SOCIAIS -->
+
+        <div class="social">
+
+            <a
+                href="https://github.com/rubyponce-arch"
+                target="_blank"
+                aria-label="GitHub"
+            >
+                <img
+                    class="logos"
+                    src="github.png"
+                    alt="GitHub"
+                >
+            </a>
+
+            <a
+                href="https://www.linkedin.com/in/mariana-ponce-2a855b409/"
+                target="_blank"
+                aria-label="LinkedIn"
+            >
+                <img
+                    class="logos"
+                    src="linkedin.png"
+                    alt="LinkedIn"
+                >
+            </a>
+
+        </div>
+
+
+        <!-- RODAPÉ -->
+
+        <div class="footer">
+            feito com <span>♡</span> e um pouquinho de caos
+        </div>
+
+    </main>
+
+</body>
+
+</html>
